@@ -1,0 +1,46 @@
+<div class="container mt-4" style="max-width: 400px;">
+  <h3 class="text-center mb-3">Registro de Usuario</h3>
+
+  <form [formGroup]="registerForm" (ngSubmit)="register()">
+    <!-- Nombre -->
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control" formControlName="name" placeholder="Nombre" />
+      <div *ngIf="name?.touched && name?.invalid" class="text-danger small mt-1">
+        <div *ngIf="name?.errors?.['required']">El nombre es obligatorio.</div>
+        <div *ngIf="name?.errors?.['minlength']">Debe tener al menos 3 caracteres.</div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label">Correo</label>
+      <input type="email" class="form-control" formControlName="email" placeholder="Correo" />
+      <div *ngIf="email?.touched && email?.invalid" class="text-danger small mt-1">
+        <div *ngIf="email?.errors?.['required']">El correo es obligatorio.</div>
+        <div *ngIf="email?.errors?.['email']">El correo no es válido.</div>
+      </div>
+    </div>
+
+    <!-- Contraseña -->
+    <div class="mb-3">
+      <label class="form-label">Contraseña</label>
+      <input type="password" class="form-control" formControlName="password" placeholder="Contraseña" />
+      <div *ngIf="password?.touched && password?.invalid" class="text-danger small mt-1">
+        <div *ngIf="password?.errors?.['required']">La contraseña es obligatoria.</div>
+        <div *ngIf="password?.errors?.['minlength']">Debe tener al menos 6 caracteres.</div>
+      </div>
+    </div>
+
+    <!-- Botón -->
+    <button type="submit" class="btn btn-success w-100" [disabled]="registerForm.invalid">
+      Registrar
+    </button>
+  </form>
+
+  <!-- Mensaje global -->
+  <div *ngIf="msg" class="alert mt-3" 
+       [ngClass]="{'alert-success': msg.startsWith('✅'), 'alert-danger': msg.startsWith('❌')}">
+    {{ msg }}
+  </div>
+</div>

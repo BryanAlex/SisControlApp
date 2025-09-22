@@ -1,0 +1,36 @@
+<div class="container mt-4" style="max-width: 400px;">
+  <h3>Iniciar sesión</h3>
+
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label>Email:</label>
+      <input type="email" formControlName="email" class="form-control" placeholder="Correo">
+      <div *ngIf="email?.touched && email?.invalid" class="text-danger small mt-1">
+        <div *ngIf="email?.errors?.['required']">El correo es obligatorio.</div>
+        <div *ngIf="email?.errors?.['email']">El correo no es válido.</div>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label>Contraseña:</label>
+      <input type="password" formControlName="password" class="form-control" placeholder="Contraseña">
+      <div *ngIf="password?.touched && password?.invalid" class="text-danger small mt-1">
+        <div *ngIf="password?.errors?.['required']">La contraseña es obligatoria.</div>
+        <div *ngIf="password?.errors?.['minlength']">Debe tener al menos 6 caracteres.</div>
+      </div>
+    </div>
+
+    <!-- Botón -->
+    <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid">
+      Ingresar
+    </button>
+  </form>
+
+  <!-- Mensaje global -->
+  <div *ngIf="errorMsg" class="mt-3 text-danger">
+    {{ errorMsg }}
+  </div>
+</div>
